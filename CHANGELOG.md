@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-17
+
+### Fixed
+- `UrlCredentials` no longer panics when the input ends with `://` (for example
+  `https://`). Backport of the fix released in 1.0.1.
+
 ## [0.8.1] - 2026-08-11
 
 ### Changed

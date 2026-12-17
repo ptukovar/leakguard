@@ -629,7 +629,9 @@ impl Detector for UrlCredentials {
                 }
             }
             // Resume past the authority we just examined, never re-scanning it.
-            from = auth_end.max(auth_start + 1);
+            // `auth_start` is already past this `://`, so this always advances, and
+            // `auth_end` never exceeds `input.len()` even when the authority is empty.
+            from = auth_end;
         }
     }
 }
