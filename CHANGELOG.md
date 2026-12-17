@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [1.0.1] - UNRELEASED
+## [1.0.1] - 2026-12-17
 
 ### Fixed
 - `UrlCredentials` no longer panics when the input ends with `://` (for example
