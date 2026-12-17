@@ -47,7 +47,7 @@ fills that gap with:
 ```toml
 # Library
 [dependencies]
-leakguard = "0.9.1"
+leakguard = "0.9.2"
 ```
 
 ```sh

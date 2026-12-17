@@ -228,3 +228,22 @@ fn letter_prefixed_tokens_are_not_over_matched() {
         );
     }
 }
+
+#[test]
+fn url_separator_with_empty_authority_does_not_panic() {
+    let s = Redactor::new();
+    for input in [
+        "://",
+        "https://",
+        "see https://",
+        "a://b://",
+        "https://\u{e9}",
+        "https:///x",
+    ] {
+        assert_eq!(s.clean(input), input);
+    }
+    // Scanning still resumes correctly after an empty authority.
+    assert!(!s
+        .clean("https:// https://user:hunter2@host")
+        .contains("hunter2"));
+}
