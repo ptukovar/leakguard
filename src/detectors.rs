@@ -634,7 +634,9 @@ impl Detector for UrlCredentials {
                 }
             }
             // Resume past the authority we just examined, never re-scanning it.
-            from = auth_end.max(auth_start + 1);
+            // `auth_start` is already past this `://`, so this always advances, and
+            // `auth_end` never exceeds `input.len()` even when the authority is empty.
+            from = auth_end;
         }
     }
 }
@@ -1235,10 +1237,7 @@ fn plausible_groups(s: &[u8]) -> bool {
     }
     // `1 2 3 4 5 6 7 8`: a list of single digits is not a phone number. Real
     // formats always contain at least one multi-digit block.
-    if groups[..count].iter().all(|&g| g <= 1) {
-        return false;
-    }
-    true
+    groups[..count].iter().any(|&g| g > 1)
 }
 
 /// True if at least one separator in `s` has a digit on both sides.

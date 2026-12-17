@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.0.1] - UNRELEASED
+
+### Fixed
+- `UrlCredentials` no longer panics when the input ends with `://` (for example
+  `https://`). The detector is enabled by default, so `find`, `clean`, and the
+  CLI were all affected. Affects 0.7.0 through 1.0.0.
+
 ## [1.0.0] - 2026-10-06
 
 ### Added
